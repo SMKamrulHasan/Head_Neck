@@ -1,3 +1,40 @@
+Goal: Strengthen Medical Affairs’ KOL identification and engagement decisions through QC-validated, evidence-based, agentic AI identification — replacing single-keyword matching with auditable, PubMed-benchmarked verdicts.
+
+Review and validate every KOL identification module (Publication, Clinical Trial, Events) against real data, and surface methodology gaps affecting who is identified as a KOL.
+
+Q4: Deliver QC findings across Publication, Clinical Trial, and Events modules (wAIHA), and ship an Agentic AI POC with a KOL Copilot — proven to catch 88 of 89 off-topic papers and 44 of 63 off-topic “Classic KOLs” missed by the manual pipeline, fully confirmed against independent PubMed indexing.
+
+Metric:
+
+QC coverage across all three KOL identification modules, bugs fixed, methodology gaps escalated for decision
+Agentic POC validated against independent ground truth (PubMed MeSH indexing), with error/false-positive rate reported
+Productionization plan accepted to scale beyond one disease area
+
+Teams: Medical Affairs, ME.ai / SCG, Data Science
+
+
+
+
+
+
+
+
+Goal: Deliver an automated, auditable account-level H&N-vs-Lung classification capability from claims, EMR, chargemaster, sales, and field-feedback data, to give Finance a real H&N revenue estimate for a newly launched indication.
+
+Q4: Deliver the production-ready weekly 867 FASPRO account classification pipeline (8-step: data sourcing, 1-year segmentation, CareSet threshold split, field-feedback override, final classification, weekly output).
+
+Metric:
+
+Weekly account-level classification output delivered with full traceability (source of classification, key measures)
+H&N share estimate validated against plausibility checks (pre-launch ≈0% test, masking test)
+
+Teams: Finance, Commercial Analytics, Data Science
+
+
+
+
+
+
 Compete: laid the foundational agentic-AI research (Dynamic Cheatsheet self-correction) behind SAVANT AI Core, and proposed an agentic KOL approach proven more accurate than the existing manual pipeline — both ahead of vendor-led alternatives.
 Execute: shipped each as a working, measured system — MedVerse validation artifacts, the open-source SLM in IO, and a production-ready weekly H&N classification pipeline — not proposals.
 Optimize: turned one-off KOL QC into a reusable, config-driven pipeline, and built PubMed-benchmarked validation frameworks other teams can reuse.
@@ -1073,6 +1110,7 @@ Unified Account/HCP Universe
  
 Then in Phase 2, you can use this universe to build the attribution model that predicts whether Rybrevant sales at an account are attributable to Lung vs Head & Neck indications. [H&N Working Session | Meeting]
 For your project specifically, I would focus first on getting Claims → DMN_CUST → OPAL working end-to-end. That mapping layer is the critical dependency; without it, DDD and Exponent sales cannot be connected back to physicians and disease populations.
+
 
 
 
