@@ -1,6 +1,17 @@
-NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=WARN python dinov2/train/train.py --no-resume --config-file dinov2/configs/train/custom.yaml --output-dir ./runs --name aml_matek
+grep dataset_path dinov2/configs/train/custom.yaml
+
+ls <that root folder>
 
 
+head -3 <that root folder>/*.txt
+
+find ~/research/dataset/"PKG - AML-Cytomorphology_LMU" -name "*.tiff" | sort > ~/research/patch_lists/aml_matek.txt
+
+head -3 ~/research/patch_lists/aml_matek.txt
+
+ls ~/research/patch_lists
+
+test -f "$(head -1 ~/research/patch_lists/aml_matek.txt)" && echo OK
 
 			
 
