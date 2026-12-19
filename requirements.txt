@@ -1,7 +1,4 @@
-    dist.init_process_group(backend="nccl", device_id=torch.device("cuda", torch_env.local_rank))
-    if dist.get_world_size() > 1:
-        dist.barrier()
-
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=WARN python dinov2/train/train.py --no-resume --config-file dinov2/configs/train/custom.yaml --output-dir ./runs --name aml_matek
 
 
 
