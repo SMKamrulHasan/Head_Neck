@@ -1,15 +1,4 @@
-python -c "
-import torch
-from xformers.ops import fmha, memory_efficient_attention as mea
-q = torch.randn(2, 257, 12, 64, device='cuda', dtype=torch.half, requires_grad=True)
-for name, op in [('cutlass', (fmha.cutlass.FwOp, fmha.cutlass.BwOp)), ('flash2', (fmha.flash.FwOp, fmha.flash.BwOp))]:
-    try:
-        mea(q, q, q, op=op).sum().backward(); torch.cuda.synchronize(); print(name, 'OK')
-    except Exception as e:
-        print(name, 'FAILED:', str(e)[:120])
-"
-
-
+x = memory_efficient_attention(q, k, v, attn_bias=attn_bias, op=(fmha.cutlass.FwOp, fmha.cutlass.BwOp))
 
   
 
