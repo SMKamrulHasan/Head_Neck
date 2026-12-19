@@ -1,8 +1,14 @@
-ls "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists"
+train:
+  batch_size_per_gpu: 32        # was 120, too large for 16 GB with vitb14
+  num_workers: 16               # was 124, your CPU suggests ≤ 24
+  OFFICIAL_EPOCH_LENGTH: 500    # 500 × 32 = 16k images per "epoch", about one pass over your data
+optim:
+  epochs: 100                   # was 200
+  warmup_epochs: 10             # was 20
 
 
 
-			
+  
 
 NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=WARN python dinov2/train/train.py --no-resume --config-file dinov2/configs/train/custom.yaml --output-dir ./runs --name aml_matek
 
