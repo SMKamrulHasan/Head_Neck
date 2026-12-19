@@ -1,11 +1,26 @@
 train:
-  batch_size_per_gpu: 32        # was 120, too large for 16 GB with vitb14
-  num_workers: 16               # was 124, your CPU suggests ≤ 24
-  OFFICIAL_EPOCH_LENGTH: 500    # 500 × 32 = 16k images per "epoch", about one pass over your data
-optim:
-  epochs: 100                   # was 200
-  warmup_epochs: 10             # was 20
+  batch_size_per_gpu: 32        # changed from 120
+  num_workers: 16               # changed from 124
+  OFFICIAL_EPOCH_LENGTH: 500
+  dataset_path: HemaStandardDataset:root=/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists:shuffle=1
+  centering: sinkhorn_knopp
 
+  drop_path_rate: 0.4
+  ffn_layer: swiglufused 
+  block_chunks: 0  # for distributed training
+  num_register_tokens: 0  # 0 for no register tokens
+
+teacher:
+  momentum_teacher: 0.994
+optim:
+  epochs: 100                   # changed from 200
+  weight_decay_end: 0.2
+  base_lr: 2.0e-04  # learning rate for a batch size of 1024
+  warmup_epochs: 10             # changed from 20
+  layerwise_decay: 1.0
+
+
+  
 
 
   
