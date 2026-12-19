@@ -1,14 +1,4 @@
-    def fsdp_synchronize_streams(self):
-        if self.need_to_synchronize_fsdp_streams:
-            torch.cuda.synchronize()
-            src = self.teacher.backbone
-            for attr in ("_streams", "_unshard_stream", "_post_backward_stream",
-                         "_pre_unshard_stream", "_all_reduce_stream", "_default_stream"):
-                if hasattr(src, attr):
-                    s = getattr(src, attr)
-                    for m in (self.student.dino_head, self.teacher.dino_head, self.student.backbone):
-                        setattr(m, attr, s)
-            self.need_to_synchronize_fsdp_streams = False
+chkpt = torch.load(cfg.student.pretrained_weights, map_location="cpu", weights_only=False)
 
 
 
