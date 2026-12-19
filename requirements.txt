@@ -1,4 +1,6 @@
-chkpt = torch.load(cfg.student.pretrained_weights, map_location="cpu", weights_only=False)
+    dist.init_process_group(backend="nccl", device_id=torch.device("cuda", torch_env.local_rank))
+    if dist.get_world_size() > 1:
+        dist.barrier()
 
 
 
