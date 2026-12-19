@@ -1,9 +1,9 @@
 grep dataset_path dinov2/configs/train/custom.yaml
 
-ls <that root folder>
+ls "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists"
 
 
-head -3 <that root folder>/*.txt
+head -3 "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/"*.txt
 
 find ~/research/dataset/"PKG - AML-Cytomorphology_LMU" -name "*.tiff" | sort > ~/research/patch_lists/aml_matek.txt
 
