@@ -1,12 +1,6 @@
-rm "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/~aml_matek.txt"
-
-find "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU" -name "*.tiff" | sort > "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
-
 ls "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists"
 
-head -3 "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
 
-wc -l "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
 
 			
 
