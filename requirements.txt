@@ -1,21 +1,16 @@
-grep dataset_path dinov2/configs/train/custom.yaml
+rm "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/~aml_matek.txt"
+
+find "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU" -name "*.tiff" | sort > "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
 
 ls "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists"
 
+head -3 "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
 
-head -3 "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/"*.txt
-
-find ~/research/dataset/"PKG - AML-Cytomorphology_LMU" -name "*.tiff" | sort > ~/research/patch_lists/aml_matek.txt
-
-head -3 ~/research/patch_lists/aml_matek.txt
-
-ls ~/research/patch_lists
-
-test -f "$(head -1 ~/research/patch_lists/aml_matek.txt)" && echo OK
+wc -l "/home/kamrul-hasan/research/dataset/PKG - AML-Cytomorphology_LMU/patch_lists/aml_matek.txt"
 
 			
 
-
+NCCL_P2P_DISABLE=1 NCCL_IB_DISABLE=1 NCCL_DEBUG=WARN python dinov2/train/train.py --no-resume --config-file dinov2/configs/train/custom.yaml --output-dir ./runs --name aml_matek
 
 
 
