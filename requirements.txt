@@ -1,23 +1,19 @@
-name, driver_version, compute_cap
-NVIDIA GeForce RTX 5070 Ti, 620.73.04, 12.0
-(dinov2) kamrul-hasan@kamrul-hasan-079:~/research/dino/DinoBloom$ python -c "import torch; print(torch.__version__, torch.version.cuda); print(torch.cuda.get_device_name(0), torch.cuda.get_device_capability(0)); print(torch.cuda.get_arch_list()); print(torch.ones(3).cuda()*2)"
-2.0.0+cu117 11.7
-/home/kamrul-hasan/anaconda3/envs/dinov2/lib/python3.9/site-packages/torch/cuda/__init__.py:173: UserWarning: 
-NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
-The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_70 sm_75 sm_80 sm_86.
-If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
-
-  warnings.warn(incompatible_device_warn.format(device_name, capability, " ".join(arch_list), device_name))
-NVIDIA GeForce RTX 5070 Ti (12, 0)
-['sm_37', 'sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86']
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-RuntimeError: CUDA error: no kernel image is available for execution on the device
-CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
-For debugging consider passing CUDA_LAUNCH_BLOCKING=1.
-Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+    def fsdp_synchronize_streams(self):
+        if self.need_to_synchronize_fsdp_streams:
+            torch.cuda.synchronize()
+            src = self.teacher.backbone
+            for attr in ("_streams", "_unshard_stream", "_post_backward_stream",
+                         "_pre_unshard_stream", "_all_reduce_stream", "_default_stream"):
+                if hasattr(src, attr):
+                    s = getattr(src, attr)
+                    for m in (self.student.dino_head, self.teacher.dino_head, self.student.backbone):
+                        setattr(m, attr, s)
+            self.need_to_synchronize_fsdp_streams = False
 
 
+
+
+			
 
 
 
