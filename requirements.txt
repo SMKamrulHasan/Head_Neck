@@ -1,3 +1,10 @@
+sed -i 's/    return umap.UMAP(spread=4, random_state=SEED).fit_transform(Z)/    from sklearn.neighbors import NearestNeighbors\n    dist, idx = NearestNeighbors(n_neighbors=15).fit(Z).kneighbors(Z)\n    return umap.UMAP(spread=4, random_state=SEED, precomputed_knn=(idx, dist)).fit_transform(Z)/' analyze_dinobloom.py
+
+grep -n "precomputed_knn" analyze_dinobloom.py
+
+
+
+
 python analyze_dinobloom.py --features runs/aml_matek/eval/training_49999/eval_results/features.npz --baseline_features runs/baseline_dinov2_vitb14/eval_results/features.npz --checkpoint runs/aml_matek/eval/training_49999/teacher_checkpoint.pth --arch dinov2_vitb14
 
 
