@@ -1,3 +1,7 @@
+cat runs/aml_matek/eval/training_49999/eval_results/analysis/{summary.json,04_classification_f1.csv,14_morphology_decoding.csv} runs/aml_matek/eval/training_49999/eval_results/summary.json runs/baseline_dinov2_vitb14/eval_results/summary.json
+
+
+
 sed -i 's/    return umap.UMAP(spread=4, random_state=SEED).fit_transform(Z)/    from sklearn.neighbors import NearestNeighbors\n    dist, idx = NearestNeighbors(n_neighbors=15).fit(Z).kneighbors(Z)\n    return umap.UMAP(spread=4, random_state=SEED, precomputed_knn=(idx, dist)).fit_transform(Z)/' analyze_dinobloom.py
 
 grep -n "precomputed_knn" analyze_dinobloom.py
