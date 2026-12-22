@@ -1,3 +1,7 @@
+python analyze_dinobloom.py --features runs/aml_matek/eval/training_49999/eval_results/features.npz --baseline_features runs/baseline_dinov2_vitb14/eval_results/features.npz --checkpoint runs/aml_matek/eval/training_49999/teacher_checkpoint.pth --arch dinov2_vitb14
+
+
+
 x = memory_efficient_attention(q, k, v, attn_bias=attn_bias, op=(fmha.cutlass.FwOp, fmha.cutlass.BwOp))
 
   
