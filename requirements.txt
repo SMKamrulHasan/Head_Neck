@@ -1,3 +1,22 @@
+Hi all,
+
+Here is a quick update on the in-house SLM guardrail work. The one-page slide is attached.
+
+Results: test accuracy is 99.5% for HEM (98.9% recall, 100% precision) and 95.3% for SOLID with vLLM (94.6% recall, 95.7% precision).
+Value:
+Performance: about 3 points more accurate than the current RAG solution on ~12,000 HEM production summaries.
+Cost: ~95% lower than GPT-5 at 60K summaries/day, with savings starting above ~3.3K/day (beta is ~2K/day).
+Runtime: ~0.2 seconds per summary with 500 concurrent examples.
+Status: HEM was production-ready but was discontinued in IO. SOLID was deployed with vLLM on Dec 23. IMM development starts Dec 28.
+Blockers/risks: we still need to confirm that vLLM resolves the SOLID gateway issue and that batching does not affect quality.
+Next: backfill the SOLID data, compare the SLM with the LLM, then complete human review.
+
+Best regards,
+Kamrul
+
+
+
+
 cat runs/aml_matek/eval/training_49999/eval_results/analysis/{summary.json,04_classification_f1.csv,14_morphology_decoding.csv} runs/aml_matek/eval/training_49999/eval_results/summary.json runs/baseline_dinov2_vitb14/eval_results/summary.json
 on
 {
